@@ -1,0 +1,392 @@
+
+/* =========================================
+   FORGE | COMPONENT STYLES
+   Version 1.0.0
+========================================= */
+
+/* ---------- TASK ITEMS ---------- */
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+
+  transition: 0.2s ease;
+}
+
+.task-item:hover {
+  border-color: #454b57;
+  transform: translateY(-1px);
+}
+
+.task-checkbox {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-delete,
+.note-delete {
+  padding: 6px 9px;
+
+  color: #858b96;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font-size: 11px;
+  transition: 0.2s ease;
+}
+
+.task-delete:hover,
+.note-delete:hover {
+  color: var(--red-light);
+  background: var(--red-muted);
+  border-color: rgba(225, 6, 0, 0.2);
+}
+
+/* ---------- PRIORITY LABELS ---------- */
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 3px 8px;
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.priority-normal {
+  color: var(--text-secondary);
+  background: rgba(160, 164, 173, 0.1);
+}
+
+.priority-high {
+  color: var(--yellow);
+  background: rgba(240, 185, 76, 0.12);
+}
+
+.priority-critical {
+  color: #ff625b;
+  background: rgba(225, 6, 0, 0.15);
+}
+
+/* ---------- HABIT ITEMS ---------- */
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+
+  transition: 0.2s ease;
+}
+
+.habit-item:hover {
+  border-color: #454b57;
+}
+
+.habit-check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  color: transparent;
+  background: #0d0f13;
+  border: 1px solid #414752;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: 0.2s ease;
+}
+
+.habit-check.checked {
+  color: white;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.habit-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-name {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.habit-streak {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.habit-delete {
+  padding: 5px 8px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.habit-delete:hover {
+  color: var(--red-light);
+  background: var(--red-muted);
+}
+
+/* ---------- CALENDAR ---------- */
+
+.calendar-day-label {
+  padding: 8px 2px;
+
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.7px;
+}
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+
+  min-height: 85px;
+  padding: 9px;
+
+  color: var(--text-secondary);
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  font-size: 11px;
+}
+
+.calendar-day.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.calendar-day.today {
+  border-color: var(--red);
+  background: var(--red-muted);
+}
+
+.calendar-day.has-tasks::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 12px;
+
+  width: 6px;
+  height: 6px;
+
+  background: var(--red-light);
+  border-radius: 50%;
+}
+
+.calendar-day-number {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.calendar-task-count {
+  color: var(--red-light);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* ---------- NOTE CARDS ---------- */
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+
+  padding: 17px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  transition: 0.2s ease;
+}
+
+.note-card:hover {
+  border-color: #454b57;
+  transform: translateY(-2px);
+}
+
+.note-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.note-card h3 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.note-card p {
+  flex: 1;
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-date {
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+/* ---------- ANALYTICS ---------- */
+
+.analytics-metric {
+  margin-bottom: 22px;
+}
+
+.analytics-metric-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.analytics-metric-header strong {
+  color: var(--text);
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+
+  background: #252933;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* ---------- FOCUS DISPLAY ---------- */
+
+.focus-display.has-focus {
+  padding: 12px 14px;
+
+  color: white;
+  background: rgba(225, 6, 0, 0.09);
+  border-left: 3px solid var(--red);
+
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- EMPTY STATES ---------- */
+
+.empty-state::before {
+  content: "—";
+  display: block;
+  margin-bottom: 5px;
+  color: #454b57;
+  font-size: 18px;
+}
+
+/* ---------- INTERACTION STATES ---------- */
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.task-item,
+.habit-item,
+.note-card {
+  animation: component-enter 0.25s ease both;
+}
+
+@keyframes component-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
