@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c0f">
+
+  <title>FORGE | Command Centre</title>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <h1>FORGE</h1>
+          <span>COMMAND CENTRE</span>
+        </div>
+      </div>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span>◈</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span>▤</span> Tasks
+        </button>
+        <button class="nav-item" data-view="habits">
+          <span>◎</span> Habits
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <span>▦</span> Calendar
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span>✎</span> Notes
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span>⌁</span> Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          SYSTEM ONLINE
+        </div>
+        <p>DISCIPLINE IS ENGINEERED.</p>
+        <span class="version">FORGE v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">PERSONAL OPERATIONS</span>
+          <h2 id="page-title">Dashboard</h2>
+        </div>
+
+        <div class="topbar-right">
+          <div class="date-display" id="current-date">Loading date...</div>
+          <div class="profile-mark">S</div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD VIEW -->
+      <section class="view active" id="dashboard-view">
+
+        <div class="welcome-section">
+          <div>
+            <span class="eyebrow">DAILY BRIEFING</span>
+            <h2>Execute with <span>precision.</span></h2>
+            <p>Your objectives. Your progress. Your responsibility.</p>
+          </div>
+          <div class="mission-tag">
+            <span class="status-dot"></span>
+            READY FOR EXECUTION
+          </div>
+        </div>
+
+        <!-- DAILY FOCUS -->
+        <section class="focus-panel panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">PRIORITY ZERO</span>
+              <h3>Daily Focus</h3>
+            </div>
+            <span class="panel-icon">✦</span>
+          </div>
+
+          <div class="focus-input-row">
+            <input
+              type="text"
+              id="focus-input"
+              placeholder="What is today's most important objective?"
+              maxlength="160"
+            >
+            <button id="save-focus" class="primary-button">SET FOCUS</button>
+          </div>
+
+          <p id="focus-display" class="focus-display">
+            No primary objective configured.
+          </p>
+        </section>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+          <article class="stat-card panel">
+            <span class="eyebrow">TOTAL TASKS</span>
+            <strong id="total-tasks">0</strong>
+            <span class="stat-caption">Tasks registered</span>
+          </article>
+
+          <article class="stat-card panel">
+            <span class="eyebrow">COMPLETED</span>
+            <strong id="completed-tasks">0</strong>
+            <span class="stat-caption">Tasks completed</span>
+          </article>
+
+          <article class="stat-card panel">
+            <span class="eyebrow">HABITS TODAY</span>
+            <strong id="habits-completed">0</strong>
+            <span class="stat-caption">Habits checked in</span>
+          </article>
+
+          <article class="stat-card panel">
+            <span class="eyebrow">COMPLETION RATE</span>
+            <strong id="completion-rate">0%</strong>
+            <span class="stat-caption">Overall task progress</span>
+          </article>
+        </div>
+
+        <!-- DASHBOARD LOWER GRID -->
+        <div class="dashboard-grid">
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">MISSION CONTROL</span>
+                <h3>Today's Tasks</h3>
+              </div>
+              <button class="text-button" data-navigate="tasks">
+                VIEW ALL →
+              </button>
+            </div>
+            <div id="dashboard-task-list" class="task-list">
+              <p class="empty-state">No tasks registered yet.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">CONSISTENCY PROTOCOL</span>
+                <h3>Habit Tracker</h3>
+              </div>
+              <button class="text-button" data-navigate="habits">
+                VIEW ALL →
+              </button>
+            </div>
+            <div id="dashboard-habit-list" class="habit-list">
+              <p class="empty-state">No habits configured yet.</p>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+      <!-- TASKS VIEW -->
+      <section class="view" id="tasks-view">
+        <div class="section-intro">
+          <span class="eyebrow">MISSION MANAGEMENT</span>
+          <h2>Task Operations</h2>
+          <p>Break objectives into executable actions.</p>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Register New Task</h3>
+          </div>
+
+          <form id="task-form" class="task-form">
+            <input
+              type="text"
+              id="task-title"
+              placeholder="Task description"
+              maxlength="120"
+              required
+            >
+
+            <select id="task-priority">
+              <option value="normal">Normal priority</option>
+              <option value="high">High priority</option>
+              <option value="critical">Critical priority</option>
+            </select>
+
+            <input type="date" id="task-due-date">
+
+            <button type="submit" class="primary-button">ADD TASK +</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>All Tasks</h3>
+            <span id="task-count" class="eyebrow">0 TASKS</span>
+          </div>
+          <div id="all-task-list" class="task-list">
+            <p class="empty-state">Your task list is currently empty.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- HABITS VIEW -->
+      <section class="view" id="habits-view">
+        <div class="section-intro">
+          <span class="eyebrow">CONSISTENCY PROTOCOL</span>
+          <h2>Habit Operations</h2>
+          <p>Progress is built through repeated actions.</p>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Register New Habit</h3>
+          </div>
+
+          <form id="habit-form" class="inline-form">
+            <input
+              type="text"
+              id="habit-name"
+              placeholder="e.g. Read for 30 minutes"
+              maxlength="80"
+              required
+            >
+            <button type="submit" class="primary-button">ADD HABIT +</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Your Habits</h3>
+          </div>
+          <div id="all-habit-list" class="habit-list">
+            <p class="empty-state">No habits configured yet.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- CALENDAR VIEW -->
+      <section class="view" id="calendar-view">
+        <div class="section-intro">
+          <span class="eyebrow">TIME MANAGEMENT</span>
+          <h2>Calendar</h2>
+          <p>See your deadlines. Plan your execution.</p>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <button id="calendar-prev" class="icon-button">←</button>
+            <h3 id="calendar-month">Month Year</h3>
+            <button id="calendar-next" class="icon-button">→</button>
+          </div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+      </section>
+
+      <!-- NOTES VIEW -->
+      <section class="view" id="notes-view">
+        <div class="section-intro">
+          <span class="eyebrow">IDEA ARCHIVE</span>
+          <h2>Quick Notes</h2>
+          <p>Capture thoughts before they disappear.</p>
+        </div>
+
+        <section class="panel">
+          <form id="note-form" class="note-form">
+            <input
+              type="text"
+              id="note-title"
+              placeholder="Note title"
+              maxlength="100"
+              required
+            >
+            <textarea
+              id="note-content"
+              placeholder="Write your thoughts..."
+              rows="5"
+              required
+            ></textarea>
+            <button type="submit" class="primary-button">SAVE NOTE +</button>
+          </form>
+        </section>
+
+        <div id="notes-grid" class="notes-grid"></div>
+      </section>
+
+      <!-- ANALYTICS VIEW -->
+      <section class="view" id="analytics-view">
+        <div class="section-intro">
+          <span class="eyebrow">PERFORMANCE INTELLIGENCE</span>
+          <h2>Analytics</h2>
+          <p>Measure progress. Identify patterns. Improve execution.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card panel">
+            <span class="eyebrow">TOTAL TASKS</span>
+            <strong id="analytics-total">0</strong>
+          </article>
+          <article class="stat-card panel">
+            <span class="eyebrow">COMPLETED TASKS</span>
+            <strong id="analytics-completed">0</strong>
+          </article>
+          <article class="stat-card panel">
+            <span class="eyebrow">PENDING TASKS</span>
+            <strong id="analytics-pending">0</strong>
+          </article>
+          <article class="stat-card panel">
+            <span class="eyebrow">COMPLETION RATE</span>
+            <strong id="analytics-rate">0%</strong>
+          </article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Performance Overview</h3>
+          </div>
+          <div id="analytics-overview" class="analytics-overview">
+            <p class="empty-state">Your performance data will appear here.</p>
+          </div>
+        </section>
+      </section>
+
+      <footer class="app-footer">
+        FORGE © 2026 <span>•</span> BUILT FOR EXECUTION
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
